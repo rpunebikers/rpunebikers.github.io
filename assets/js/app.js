@@ -362,6 +362,28 @@
       if (submitNote) submitNote.textContent = 'Your details are saved directly — no Reddit account needed.';
     }
 
+    // Optional Google sign-in (assets/js/user-auth.js): prefill, and say whether the
+    // registration will be linked to the rider's account.
+    const accountHint = document.getElementById('account-hint');
+    document.addEventListener('pb:user', ev => {
+      const user = ev.detail;
+      if (user) {
+        const nameField = form.querySelector('#name');
+        const mailField = form.querySelector('#email');
+        if (nameField && !nameField.value && user.displayName) nameField.value = user.displayName;
+        if (mailField && !mailField.value && user.email) mailField.value = user.email;
+      }
+      if (!accountHint || !rideIdParam0) return;
+      accountHint.hidden = false;
+      if (user) {
+        accountHint.textContent = 'Signed in as ' + (user.email || user.displayName) +
+          ' — this registration will be linked to your account.';
+      } else {
+        accountHint.innerHTML = 'Optional: <button type="button">sign in with Google</button> to link this registration to your account.';
+        accountHint.querySelector('button').addEventListener('click', () => window.PBUser && window.PBUser.signIn());
+      }
+    });
+
     form.addEventListener('submit', e => {
       e.preventDefault();
 
@@ -441,15 +463,33 @@
       if (rideIdParam) {
         // Ride registration — save directly to Firebase, no Reddit
         const _fbConf = window.PB_FIREBASE;
-        if (_fbConf && _fbConf.databaseURL && !_fbConf.databaseURL.includes('YOUR-PROJECT')) {
+        if (_fbConf && _fbConf.databaseURL && !_fbConf.databaseURL.includes('YOUR-PROJECT') && /^[A-Za-z0-9_-]+$/.test(rideIdParam)) {
           // Key matches mod app's sanitizeKey(name): replace Firebase-illegal chars with _
           const nameKey = name.replace(/\./g, '_').replace(/#/g, '_').replace(/\$/g, '_')
             .replace(/\[/g, '_').replace(/\]/g, '_').replace(/\//g, '_').trim();
-          fetch(_fbConf.databaseURL + '/scheduledRides/' + rideIdParam + '/registrations/' + encodeURIComponent(nameKey) + '.json', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, phone, bike, instagram, notes: message, registeredAt: Date.now() }),
-          })
+          // scheduledRides is public (rides.html lists it), so only name + bike go there.
+          // Contact details go to rideContacts, which only organisers can read. One atomic PATCH.
+          const now = Date.now();
+          const contact = { updatedAt: now };
+          if (email) contact.email = email;
+          if (phone) contact.phone = phone;
+          if (instagram) contact.instagram = instagram;
+          if (message) contact.notes = message;
+          // Signed in with Google (user-auth.js)? Send the ID token and link the record to the account.
+          // Signing in is optional, so a slow or blocked SDK never holds up the registration.
+          const noSession = new Promise(resolve => setTimeout(() => resolve(null), 4000));
+          Promise.race([window.PBUser ? window.PBUser.session().catch(() => null) : null, noSession])
+            .then(sess => {
+              if (sess) contact.uid = sess.uid;
+              return fetch(_fbConf.databaseURL + '/.json' + (sess ? '?auth=' + encodeURIComponent(sess.token) : ''), {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  ['scheduledRides/' + rideIdParam + '/registrations/' + nameKey]: { name, bike, registeredAt: now },
+                  ['rideContacts/' + rideIdParam + '/' + nameKey]: contact,
+                }),
+              });
+            })
             .then(res => {
               if (!res.ok) throw new Error('HTTP ' + res.status);
               btn.textContent = 'Registered!';
@@ -602,6 +642,7 @@
       const out = [];
       document.querySelectorAll('main section').forEach((sec, i) => {
         if (sec.offsetParent === null && !sec.classList.contains('page-tab-section')) return; // hidden
+        if (sec.closest('.legal-doc')) return; // legal pages have their own table of contents
         let labelId = sec.getAttribute('aria-labelledby');
         let heading = labelId ? document.getElementById(labelId) : sec.querySelector('h2, h1');
         if (!heading) return;
@@ -655,6 +696,8 @@
       { icon: icon('fuel'), label: 'E0 Fuel Finder', href: 'e0-finder.html' },
       { icon: icon('users'), label: 'Members', href: 'members.html' },
       { icon: icon('mail'), label: 'Contact', href: 'contact.html' },
+      { icon: icon('shield'), label: 'Privacy Policy', href: 'privacy.html' },
+      { icon: icon('book'), label: 'Terms of Service', href: 'terms.html' },
     ];
     const cmdk = document.createElement('div');
     cmdk.className = 'cmdk-backdrop';
