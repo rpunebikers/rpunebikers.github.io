@@ -51,6 +51,13 @@ Google sign-in needs, in Firebase Console → Authentication: the Google provide
 
 The database security rules live **only** in `rpbmodapp/database.rules.json` and are deployed from that repo (`firebase deploy --only database`). Don't keep a copy here — the last deploy wins, so two copies overwrite each other.
 
+## Checks
+
+- **Every pull request** (`check-pull-request.yml`): runs `tests/`, which also looks for broken links, files and icons, then `checks/check-pages.mjs` opens every page at phone size with sample rides. Firebase is faked.
+- **Every merge to `main`** (`check-live-site.yml`): `checks/check-live.mjs` waits until GitHub Pages serves the merged files, then opens the live pages and confirms the ride list loads. It only reads, and having no upcoming rides or events is not a failure. It can also be started by hand from the Actions tab.
+
+To run them locally: `npm install --no-save --no-package-lock playwright-core`, then `node checks/check-pages.mjs`. They use the installed Google Chrome, or the browser at `CHROME_PATH`.
+
 ## Legal
 
 `privacy.html` and `terms.html` are the canonical policy URLs for both the website and the app (Play Console, OAuth consent screen and the app's login screen all link here). When you change either document, update its "Last updated" date and bump `LegalLinks.VERSION` in the app so signed-in riders are asked to accept the new version.

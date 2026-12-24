@@ -1,0 +1,32 @@
+name: Check pull request
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Tests and pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Tests and broken links
+        run: node --test tests/*.test.mjs
+      # Drives the Chrome that is already on GitHub's machines, so no browser is downloaded.
+      - name: Install the browser driver
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1
+      - name: Open every page with sample rides
+        if: ${{ !cancelled() }}
+        run: node checks/check-pages.mjs
