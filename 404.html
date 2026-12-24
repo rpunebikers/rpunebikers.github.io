@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo-bike.jpg" />
   <link rel="apple-touch-icon" href="assets/images/logo-bike.jpg" />
-  <script>if(localStorage.getItem("pb-theme")==="light")document.documentElement.dataset.theme="light";</script>
+  <script src="assets/js/theme-init.js"></script>
 </head>
 <body data-chrome="off">
 
@@ -29,13 +29,11 @@
       </button>
       <ul class="nav-links" id="nav-links" role="list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="rides.html#about">About</a></li>
         <li><a href="rides.html">Rides</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="rides.html#routes">Routes</a></li>
         <li><a href="events.html">Events</a></li>
-        <li><a href="e0-finder.html">Fuel</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="members.html">Members</a></li>
+        <li><a href="rides.html#about">About</a></li>
         <li><a href="contact.html" class="btn btn-primary btn-sm nav-cta">Join Us</a></li>
       </ul>
     </div>
@@ -67,7 +65,6 @@
           <p>10k+ Reddit community. 314 active WhatsApp riders. Born from a Reddit comment in Jan 2023 — riding together ever since.</p>
           <div class="footer-socials" aria-label="Social media links">
             <a href="https://www.instagram.com/r.pune.bikers/" class="social-btn" aria-label="Instagram" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-instagram"></use></svg></a>
-            <a href="#" class="social-btn" aria-label="WhatsApp" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-whatsapp"></use></svg></a>
           </div>
         </div>
         <nav class="footer-col" aria-label="Quick links">
@@ -87,13 +84,11 @@
         <div class="footer-col">
           <h4>Contact</h4>
           <a href="mailto:hello@punebikers.in">hello@punebikers.in</a>
-          <a href="#">WhatsApp Group</a>
           <a href="https://www.instagram.com/r.pune.bikers/" rel="noopener">Instagram @r.pune.bikers</a>
-          <a href="#">YouTube Channel</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 PuneBikers. All rights reserved.</p>
+        <p>© 2026 PuneBikers. All rights reserved.</p>
         <nav class="footer-legal" aria-label="Legal">
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Service</a>
@@ -104,15 +99,6 @@
   </footer>
 
   <script src="assets/js/app.js"></script>
-  <script>
-    (function() {
-      var n = 10;
-      var el = document.getElementById('countdown');
-      var t = setInterval(function() {
-        el.textContent = --n;
-        if (n <= 0) { clearInterval(t); location.href = 'index.html'; }
-      }, 1000);
-    })();
-  </script>
+  <script src="assets/js/not-found.js"></script>
 </body>
 </html>

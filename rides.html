@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://rpunebikers.github.io/assets/images/logo-text.png" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo-bike.jpg" />
   <link rel="apple-touch-icon" href="assets/images/logo-bike.jpg" />
-  <script>if(localStorage.getItem("pb-theme")==="light")document.documentElement.dataset.theme="light";</script>
+  <script src="assets/js/theme-init.js"></script>
 </head>
 <body>
 
@@ -32,24 +32,18 @@
         <img src="assets/images/logo-bike.jpg" class="nav-logo-bike" alt="" aria-hidden="true">
         <img src="assets/images/logo-text.png" class="nav-logo-text" alt="r/PuneBikers">
       </a>
-      <div class="nav-brand-meta" aria-hidden="true">
-        <span class="nav-brand-meta-row"><span class="nav-brand-dot"></span>Pune's Riding Brotherhood</span>
-        <span class="nav-brand-meta-row"><span class="nav-brand-meta-key">Since</span>Jan 2023 &middot; 314+ riders</span>
-      </div>
-      <button class="cmdk-trigger" aria-label="Open command palette" title="Search (Ctrl/⌘ K)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-search"></use></svg><kbd>⌘K</kbd></button>
+      <button class="cmdk-trigger" aria-label="Search pages and sections" title="Search (Ctrl/⌘ K)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-search"></use></svg></button>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-moon"></use></svg></button>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links" role="list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="rides.html#about">About</a></li>
         <li><a href="rides.html">Rides</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="rides.html#routes">Routes</a></li>
         <li><a href="events.html">Events</a></li>
-        <li><a href="e0-finder.html">Fuel</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="members.html">Members</a></li>
+        <li><a href="rides.html#about">About</a></li>
         <li><a href="contact.html" class="btn btn-primary btn-sm nav-cta">Join Us</a></li>
       </ul>
     </div>
@@ -67,14 +61,14 @@
     <!-- PAGE TABS -->
     <div class="page-tabs" role="tablist" aria-label="Page sections">
       <div class="container page-tabs-inner">
-        <button class="page-tab-btn" data-tab="about" role="tab">Our Story</button>
-        <button class="page-tab-btn" data-tab="routes" role="tab">Routes</button>
-        <button class="page-tab-btn active" data-tab="rides" role="tab">Rides</button>
+        <button class="page-tab-btn" data-tab="about" role="tab" id="tabbtn-about" aria-controls="tab-about" aria-selected="false">Our Story</button>
+        <button class="page-tab-btn" data-tab="routes" role="tab" id="tabbtn-routes" aria-controls="tab-routes" aria-selected="false">Routes</button>
+        <button class="page-tab-btn active" data-tab="rides" role="tab" id="tabbtn-rides" aria-controls="tab-rides" aria-selected="true">Rides</button>
       </div>
     </div>
 
     <!-- ═══ ABOUT TAB ═══ -->
-    <div id="tab-about" class="page-tab-section">
+    <div id="tab-about" role="tabpanel" aria-labelledby="tabbtn-about" class="page-tab-section">
 
       <section>
         <div class="container">
@@ -84,7 +78,7 @@
         </div>
       </section>
 
-      <section style="background:var(--clr-surface);" aria-labelledby="philosophy-title">
+      <section class="band" aria-labelledby="philosophy-title">
         <div class="container">
           <p class="section-label"><span class="section-num">02</span>Philosophy</p>
           <h2 class="section-title" id="philosophy-title">How We <em>Ride</em></h2>
@@ -149,15 +143,15 @@
     </div><!-- /tab-about -->
 
     <!-- ═══ ROUTES TAB ═══ -->
-    <div id="tab-routes" class="page-tab-section">
+    <div id="tab-routes" role="tabpanel" aria-labelledby="tabbtn-routes" class="page-tab-section">
 
       <div class="print-controls container" style="padding-top:2rem;">
-        <button class="print-btn" onclick="window.print()" aria-label="Print all routes"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-printer"></use></svg> Print Routes</button>
+        <button type="button" class="print-btn" aria-label="Print all routes"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-printer"></use></svg> Print Routes</button>
       </div>
 
       <section aria-labelledby="ghats-title">
         <div class="container">
-          <p class="section-label"><span class="section-num">04</span>Western Ghats</p>
+          <p class="section-label"><span class="section-num">01</span>Western Ghats</p>
           <h2 class="section-title" id="ghats-title">The Home <em>Range</em></h2>
           <div class="routes-grid">
             <article class="route-card fade-up">
@@ -218,48 +212,26 @@
         </div>
       </section>
 
-      <section style="background:var(--clr-surface);" aria-labelledby="coastal-title">
-        <div class="container">
-          <p class="section-label"><span class="section-num">05</span>Coastal Roads</p>
-          <h2 class="section-title" id="coastal-title">Salt & <em>Speed</em></h2>
-        </div>
-      </section>
-
-      <section aria-labelledby="mountain-title">
-        <div class="container">
-          <p class="section-label"><span class="section-num">06</span>Mountain Rides</p>
-          <h2 class="section-title" id="mountain-title">Into the <em>Himalayas</em></h2>
-        </div>
-      </section>
-
-      <section style="background:var(--clr-surface);" aria-labelledby="weekend-title">
-        <div class="container">
-          <p class="section-label"><span class="section-num">07</span>Weekend Escapes</p>
-          <h2 class="section-title" id="weekend-title">Short. Sharp. <em>Satisfying.</em></h2>
-        </div>
-      </section>
-
     </div><!-- /tab-routes -->
 
     <!-- ═══ RIDES TAB ═══ -->
-    <div id="tab-rides" class="page-tab-section active">
+    <div id="tab-rides" role="tabpanel" aria-labelledby="tabbtn-rides" class="page-tab-section active">
 
     <!-- UPCOMING RIDES -->
     <section id="section-upcoming" aria-labelledby="upcoming-title">
       <div class="container">
-        <p class="section-label"><span class="section-num">08</span>Upcoming</p>
+        <p class="section-label"><span class="section-num">01</span>Upcoming</p>
         <h2 class="section-title" id="upcoming-title">Next on the <em>Calendar</em></h2>
-        <div id="upcoming-rides-container" class="rides-grid" aria-live="polite">
-          <!-- Loaded from assets/data/rides.json -->
+        <div class="trip-grid" data-trips="rides" aria-live="polite">
           <p class="upcoming-loading">Loading rides…</p>
         </div>
       </div>
     </section>
 
     <!-- PAST RIDES -->
-    <section style="background:var(--clr-surface);" aria-labelledby="past-rides-title">
+    <section class="band" aria-labelledby="past-rides-title">
       <div class="container">
-        <p class="section-label"><span class="section-num">09</span>Archive</p>
+        <p class="section-label"><span class="section-num">02</span>Archive</p>
         <h2 class="section-title" id="past-rides-title">Roads We've <em>Ridden</em></h2>
 
         <div class="rides-filter" role="group" aria-label="Filter rides by year">
@@ -276,394 +248,268 @@
           <button class="filter-btn" data-dist="long" aria-pressed="false">300+ km</button>
         </div>
 
-        <div class="rides-grid archive-grid">
+        <p class="archive-count" id="archive-count" role="status"></p>
+
+        <div class="past-grid archive-grid">
           <div class="archive-year-divider" id="section-2026"><span>2026</span></div>
-          <article class="ride-card fade-up" data-type="y2026">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-droplet"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2026" data-km="228">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-droplet"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Pune - Chandanapuri Waterfall View Point - Pune</h3>
+              <p>15 Feb 26 · 228 km · <span class="past-ride-num">ride-064</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 15 Feb 26</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 228 km</span><span class="ride-num-tag">ride-064</span>
-              </div>
-              <h3 class="ride-card-title">Pune - Chandanapuri Waterfall View Point - Pune</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chandanapuri+Waterfall+View+Point%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Chandanapuri Waterfall View Point" data-title="Pune - Chandanapuri Waterfall View Point - Pune" aria-label="Map of Pune - Chandanapuri Waterfall View Point - Pune"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2026">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2026" data-km="151">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Mandhardevi Ghat</h3>
+              <p>8 Feb 26 · 151 km · <span class="past-ride-num">ride-063</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 8 Feb 26</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 151 km</span><span class="ride-num-tag">ride-063</span>
-              </div>
-              <h3 class="ride-card-title">Mandhardevi Ghat</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mandhardevi+Ghat%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Mandhardevi Ghat" data-title="Mandhardevi Ghat" aria-label="Map of Mandhardevi Ghat"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2026">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-feather"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2026" data-km="217">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-feather"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Bhigwan - Saswad Circuit</h3>
+              <p>31 Jan 26 · 217 km · <span class="past-ride-num">ride-062</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 31 Jan 26</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 217 km</span><span class="ride-num-tag">ride-062</span>
-              </div>
-              <h3 class="ride-card-title">Bhigwan - Saswad Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Saswad+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler&amp;waypoints=Bhigwan%2C+Maharashtra%2C+India" target="_blank" rel="noopener" data-map="Saswad Circuit" data-title="Bhigwan - Saswad Circuit" aria-label="Map of Bhigwan - Saswad Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2026">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-leaf"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2026" data-km="230">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-leaf"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Beauty of Nature Point</h3>
+              <p>25 Jan 26 · 230 km · <span class="past-ride-num">ride-061</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 25 Jan 26</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 230 km</span><span class="ride-num-tag">ride-061</span>
-              </div>
-              <h3 class="ride-card-title">Beauty of Nature Point</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Beauty+of+Nature+Point%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Beauty of Nature Point" data-title="Beauty of Nature Point" aria-label="Map of Beauty of Nature Point"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
           <div class="archive-year-divider" id="section-2025"><span>2025</span></div>
-          <article class="ride-card fade-up" data-type="y2025">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2025" data-km="250">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Ahupe Echo Point</h3>
+              <p>16 Nov 25 · 250 km · <span class="past-ride-num">ride-059</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 16 Nov 25</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 250 km</span><span class="ride-num-tag">ride-059</span>
-              </div>
-              <h3 class="ride-card-title">Ahupe Echo Point</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ahupe+Echo+Point%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Ahupe Echo Point" data-title="Ahupe Echo Point" aria-label="Map of Ahupe Echo Point"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2025">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-droplet"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2025" data-km="185">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-droplet"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Kumbhe Waterfall</h3>
+              <p>15 Jun 25 · 185 km · <span class="past-ride-num">ride-058</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 15 Jun 25</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 185 km</span><span class="ride-num-tag">ride-058</span>
-              </div>
-              <h3 class="ride-card-title">Kumbhe Waterfall</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kumbhe+Waterfall%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Kumbhe Waterfall" data-title="Kumbhe Waterfall" aria-label="Map of Kumbhe Waterfall"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2025">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-beach"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2025" data-km="236">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-beach"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Thane Creek</h3>
+              <p>12 Jan 25 · 236 km · <span class="past-ride-num">ride-054</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 12 Jan 25</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 236 km</span><span class="ride-num-tag">ride-054</span>
-              </div>
-              <h3 class="ride-card-title">Thane Creek</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Thane+Creek%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Thane Creek" data-title="Thane Creek" aria-label="Map of Thane Creek"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
           <div class="archive-year-divider" id="section-2024"><span>2024</span></div>
-          <article class="ride-card fade-up" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-fortress"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="220">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-fortress"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Tamhini - Raigad</h3>
+              <p>29 Dec 24 · 220 km · <span class="past-ride-num">ride-053</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 29 Dec 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 220 km</span><span class="ride-num-tag">ride-053</span>
-              </div>
-              <h3 class="ride-card-title">Tamhini - Raigad</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Raigad%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler&amp;waypoints=Tamhini%2C+Maharashtra%2C+India" target="_blank" rel="noopener" data-map="Raigad" data-title="Tamhini - Raigad" aria-label="Map of Tamhini - Raigad"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-wind"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="220">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-wind"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Supe Windmill</h3>
+              <p>8 Dec 24 · 220 km · <span class="past-ride-num">ride-052</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 8 Dec 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 220 km</span><span class="ride-num-tag">ride-052</span>
-              </div>
-              <h3 class="ride-card-title">Supe Windmill</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Supe+Windmill%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Supe Windmill" data-title="Supe Windmill" aria-label="Map of Supe Windmill"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-beach"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="313">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-beach"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Kashid Beach</h3>
+              <p>17 Nov 24 · 313 km · <span class="past-ride-num">ride-051</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 17 Nov 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 313 km</span><span class="ride-num-tag">ride-051</span>
-              </div>
-              <h3 class="ride-card-title">Kashid Beach</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kashid+Beach%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Kashid Beach" data-title="Kashid Beach" aria-label="Map of Kashid Beach"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Malshej Ghat</h3>
+              <p>8 Sep 24 · 200 km · <span class="past-ride-num">ride-048</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 8 Sep 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-048</span>
-              </div>
-              <h3 class="ride-card-title">Malshej Ghat</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Malshej+Ghat%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Malshej Ghat" data-title="Malshej Ghat" aria-label="Map of Malshej Ghat"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-droplet"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-droplet"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Kumbhe Dam</h3>
+              <p>31 Aug 24 · 200 km · <span class="past-ride-num">ride-047</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 31 Aug 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-047</span>
-              </div>
-              <h3 class="ride-card-title">Kumbhe Dam</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kumbhe+Dam%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Kumbhe Dam" data-title="Kumbhe Dam" aria-label="Map of Kumbhe Dam"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Dimbhe Dam</h3>
+              <p>24 Aug 24 · 200 km · <span class="past-ride-num">ride-046</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 24 Aug 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-046</span>
-              </div>
-              <h3 class="ride-card-title">Dimbhe Dam</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dimbhe+Dam%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Dimbhe Dam" data-title="Dimbhe Dam" aria-label="Map of Dimbhe Dam"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="215">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Dhom Dam Circuit</h3>
+              <p>11 Aug 24 · 215 km · <span class="past-ride-num">ride-044</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 11 Aug 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 215 km</span><span class="ride-num-tag">ride-044</span>
-              </div>
-              <h3 class="ride-card-title">Dhom Dam Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dhom+Dam+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Dhom Dam Circuit" data-title="Dhom Dam Circuit" aria-label="Map of Dhom Dam Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="300">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Palasnath</h3>
+              <p>23 Jun 24 · 300 km · <span class="past-ride-num">ride-042</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 23 Jun 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 300 km</span><span class="ride-num-tag">ride-042</span>
-              </div>
-              <h3 class="ride-card-title">Palasnath</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Palasnath%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Palasnath" data-title="Palasnath" aria-label="Map of Palasnath"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="160">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Varandha Ghat</h3>
+              <p>16 Jun 24 · 160 km · <span class="past-ride-num">ride-041</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 16 Jun 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 160 km</span><span class="ride-num-tag">ride-041</span>
-              </div>
-              <h3 class="ride-card-title">Varandha Ghat</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Varandha+Ghat%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Varandha Ghat" data-title="Varandha Ghat" aria-label="Map of Varandha Ghat"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Mahabi Circuit</h3>
+              <p>5 May 24 · 200 km · <span class="past-ride-num">ride-037</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 5 May 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-037</span>
-              </div>
-              <h3 class="ride-card-title">Mahabi Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mahabi+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Mahabi Circuit" data-title="Mahabi Circuit" aria-label="Map of Mahabi Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Morbe Dam</h3>
+              <p>21 Apr 24 · 200 km · <span class="past-ride-num">ride-036</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 21 Apr 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-036</span>
-              </div>
-              <h3 class="ride-card-title">Morbe Dam</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Morbe+Dam%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Morbe Dam" data-title="Morbe Dam" aria-label="Map of Morbe Dam"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="190">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Pali Bhutivali Dam</h3>
+              <p>24 Mar 24 · 190 km · <span class="past-ride-num">ride-035</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 24 Mar 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 190 km</span><span class="ride-num-tag">ride-035</span>
-              </div>
-              <h3 class="ride-card-title">Pali Bhutivali Dam</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pali+Bhutivali+Dam%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Pali Bhutivali Dam" data-title="Pali Bhutivali Dam" aria-label="Map of Pali Bhutivali Dam"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2024">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-feather"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2024" data-km="216">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-feather"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Bhigwan</h3>
+              <p>4 Feb 24 · 216 km · <span class="past-ride-num">ride-031</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 4 Feb 24</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 216 km</span><span class="ride-num-tag">ride-031</span>
-              </div>
-              <h3 class="ride-card-title">Bhigwan</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bhigwan%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Bhigwan" data-title="Bhigwan" aria-label="Map of Bhigwan"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
           <div class="archive-year-divider" id="section-2023"><span>2023</span></div>
-          <article class="ride-card fade-up" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="225">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Dhom Dam Ride</h3>
+              <p>30 Dec 23 · 225 km · <span class="past-ride-num">ride-026</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 30 Dec 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 225 km</span><span class="ride-num-tag">ride-026</span>
-              </div>
-              <h3 class="ride-card-title">Dhom Dam Ride</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dhom+Dam+Ride%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Dhom Dam Ride" data-title="Dhom Dam Ride" aria-label="Map of Dhom Dam Ride"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="210">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Malshej Ghat &amp; Manikdoh Dam</h3>
+              <p>17 Dec 23 · 210 km · <span class="past-ride-num">ride-025</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 17 Dec 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 210 km</span><span class="ride-num-tag">ride-025</span>
-              </div>
-              <h3 class="ride-card-title">Malshej Ghat & Manikdoh Dam</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Malshej+Ghat+%26+Manikdoh+Dam%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Malshej Ghat &amp; Manikdoh Dam" data-title="Malshej Ghat &amp; Manikdoh Dam" aria-label="Map of Malshej Ghat &amp; Manikdoh Dam"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-moon"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="300">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-moon"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Overnight Ride to Shrivardhan</h3>
+              <p>30 Sep–1 Oct 23 · 300 km · <span class="past-ride-num">ride-019</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 30 Sep–1 Oct 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 300 km</span><span class="ride-num-tag">ride-019</span>
-              </div>
-              <h3 class="ride-card-title">Overnight Ride to Shrivardhan</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Overnight+Ride+to+Shrivardhan%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Overnight Ride to Shrivardhan" data-title="Overnight Ride to Shrivardhan" aria-label="Map of Overnight Ride to Shrivardhan"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="250">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Dimbhe Dam Circuit</h3>
+              <p>27 Aug 23 · 250 km · <span class="past-ride-num">ride-017</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 27 Aug 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 250 km</span><span class="ride-num-tag">ride-017</span>
-              </div>
-              <h3 class="ride-card-title">Dimbhe Dam Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dimbhe+Dam+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Dimbhe Dam Circuit" data-title="Dimbhe Dam Circuit" aria-label="Map of Dimbhe Dam Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Dhom Dam Circuit</h3>
+              <p>6 Aug 23 · 200 km · <span class="past-ride-num">ride-015</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 6 Aug 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-015</span>
-              </div>
-              <h3 class="ride-card-title">Dhom Dam Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dhom+Dam+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Dhom Dam Circuit" data-title="Dhom Dam Circuit" aria-label="Map of Dhom Dam Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="210">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Varandha Ghat Circuit</h3>
+              <p>16 Jul 23 · 210 km · <span class="past-ride-num">ride-014</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 16 Jul 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 210 km</span><span class="ride-num-tag">ride-014</span>
-              </div>
-              <h3 class="ride-card-title">Varandha Ghat Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Varandha+Ghat+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Varandha Ghat Circuit" data-title="Varandha Ghat Circuit" aria-label="Map of Varandha Ghat Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="165">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-motorbike"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Khandi Circuit</h3>
+              <p>2 Jul 23 · 165 km · <span class="past-ride-num">ride-013</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 2 Jul 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 165 km</span><span class="ride-num-tag">ride-013</span>
-              </div>
-              <h3 class="ride-card-title">Khandi Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Khandi+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Khandi Circuit" data-title="Khandi Circuit" aria-label="Map of Khandi Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-leaf"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="335">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-leaf"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Mapro Garden Circuit</h3>
+              <p>23 Apr 23 · 335 km · <span class="past-ride-num">ride-009</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 23 Apr 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 335 km</span><span class="ride-num-tag">ride-009</span>
-              </div>
-              <h3 class="ride-card-title">Mapro Garden Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mapro+Garden+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Mapro Garden Circuit" data-title="Mapro Garden Circuit" aria-label="Map of Mapro Garden Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-fortress"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="270">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-fortress"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Raigad Circuit</h3>
+              <p>26 Mar 23 · 270 km · <span class="past-ride-num">ride-007</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 26 Mar 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 270 km</span><span class="ride-num-tag">ride-007</span>
-              </div>
-              <h3 class="ride-card-title">Raigad Circuit</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Raigad+Circuit%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Raigad Circuit" data-title="Raigad Circuit" aria-label="Map of Raigad Circuit"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-monument"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="230">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-monument"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Bhimashankar</h3>
+              <p>19 Mar 23 · 230 km · <span class="past-ride-num">ride-006</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 19 Mar 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 230 km</span><span class="ride-num-tag">ride-006</span>
-              </div>
-              <h3 class="ride-card-title">Bhimashankar</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bhimashankar%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Bhimashankar" data-title="Bhimashankar" aria-label="Map of Bhimashankar"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-1" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Varandha Ghat</h3>
+              <p>11 Mar 23 · 200 km · <span class="past-ride-num">ride-005</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 11 Mar 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-005</span>
-              </div>
-              <h3 class="ride-card-title">Varandha Ghat</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Varandha+Ghat%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Varandha Ghat" data-title="Varandha Ghat" aria-label="Map of Varandha Ghat"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
-          <article class="ride-card fade-up stagger-2" data-type="y2023">
-            <div class="ride-card-thumb">
-              <div class="ride-card-placeholder" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></div>
-              <span class="ride-card-badge">Completed</span>
+          <article class="past-ride fade-up" data-type="y2023" data-km="200">
+            <span class="past-ride-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mountain"></use></svg></span>
+            <div class="past-ride-text">
+              <h3>Dhom Dam</h3>
+              <p>14 Jan 23 · 200 km · <span class="past-ride-num">ride-001</span></p>
             </div>
-            <div class="ride-card-body">
-              <div class="ride-card-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg> 14 Jan 23</span><span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 200 km</span><span class="ride-num-tag">ride-001</span>
-              </div>
-              <h3 class="ride-card-title">Dhom Dam</h3>
-            </div>
+            <a class="past-ride-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dhom+Dam%2C+Maharashtra%2C+India&amp;travelmode=two-wheeler" target="_blank" rel="noopener" data-map="Dhom Dam" data-title="Dhom Dam" aria-label="Map of Dhom Dam"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-map"></use></svg><span>Map</span></a>
           </article>
         </div>
       </div>
@@ -672,11 +518,11 @@
 
   <!-- RIDES DOT TOC -->
   <nav class="rides-toc" aria-label="Jump to section">
-    <a class="rides-toc-dot active" data-target="section-upcoming" data-label="Upcoming" role="button" tabindex="0" aria-label="Go to Upcoming"></a>
-    <a class="rides-toc-dot" data-target="section-2026" data-label="2026" role="button" tabindex="0" aria-label="Go to 2026"></a>
-    <a class="rides-toc-dot" data-target="section-2025" data-label="2025" role="button" tabindex="0" aria-label="Go to 2025"></a>
-    <a class="rides-toc-dot" data-target="section-2024" data-label="2024" role="button" tabindex="0" aria-label="Go to 2024"></a>
-    <a class="rides-toc-dot" data-target="section-2023" data-label="2023" role="button" tabindex="0" aria-label="Go to 2023"></a>
+    <a class="rides-toc-dot active" href="#section-upcoming" data-target="section-upcoming" data-label="Upcoming" aria-label="Go to Upcoming"></a>
+    <a class="rides-toc-dot" href="#section-2026" data-target="section-2026" data-label="2026" aria-label="Go to 2026"></a>
+    <a class="rides-toc-dot" href="#section-2025" data-target="section-2025" data-label="2025" aria-label="Go to 2025"></a>
+    <a class="rides-toc-dot" href="#section-2024" data-target="section-2024" data-label="2024" aria-label="Go to 2024"></a>
+    <a class="rides-toc-dot" href="#section-2023" data-target="section-2023" data-label="2023" aria-label="Go to 2023"></a>
   </nav>
   </div><!-- /tab-rides -->
   </main>
@@ -692,7 +538,6 @@
           <p>10k+ Reddit community. 314 active WhatsApp riders. Born from a Reddit comment in Jan 2023 — riding together ever since.</p>
           <div class="footer-socials" aria-label="Social media links">
             <a href="https://www.instagram.com/r.pune.bikers/" class="social-btn" aria-label="Instagram" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-instagram"></use></svg></a>
-            <a href="#" class="social-btn" aria-label="WhatsApp" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-whatsapp"></use></svg></a>
           </div>
         </div>
         <nav class="footer-col" aria-label="Quick links">
@@ -712,13 +557,11 @@
         <div class="footer-col">
           <h4>Contact</h4>
           <a href="mailto:hello@punebikers.in">hello@punebikers.in</a>
-          <a href="#">WhatsApp Group</a>
           <a href="https://www.instagram.com/r.pune.bikers/" rel="noopener">Instagram @r.pune.bikers</a>
-          <a href="#">YouTube Channel</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 PuneBikers. All rights reserved.</p>
+        <p>© 2026 PuneBikers. All rights reserved.</p>
         <nav class="footer-legal" aria-label="Legal">
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Service</a>
@@ -731,10 +574,12 @@
   <script src="assets/js/firebase-config.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/user-auth.js"></script>
+  <script type="module" src="assets/js/rides-ui.js"></script>
+  <script type="module" src="assets/js/past-rides.js"></script>
 
   <!-- MOBILE STICKY JOIN CTA -->
-  <div class="mobile-join-cta" aria-hidden="true">
-    <a href="contact.html" class="btn btn-primary">Join the Ride &rarr;</a>
+  <div class="mobile-join-cta">
+    <a href="contact.html" class="btn btn-primary">Join the Ride</a>
   </div>
 
 </body>
