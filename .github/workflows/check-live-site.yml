@@ -1,0 +1,31 @@
+name: Check live site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer merge replaces the version being waited for, so only the latest one is checked.
+concurrency:
+  group: check-live-site
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Live site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install the browser driver
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1
+      - name: Wait for the new version, then open the live site
+        run: node checks/check-live.mjs
