@@ -211,6 +211,55 @@ export function validateRide(ride) {
   return missing;
 }
 
+// ── Community events (meetups, workshops) ─────────────────────────────────────
+
+export const EVENT_TYPES = ['Meetup', 'Workshop', 'Training', 'Other'];
+
+/** Upcoming first (soonest first), then past ones (most recent first). */
+export function eventRows(data, now = Date.now()) {
+  return Object.entries(data || {})
+    .filter(([, e]) => e && typeof e === 'object')
+    .map(([id, e]) => {
+      const when = parseRideDate(e.date, new Date(now));
+      return {
+        id,
+        title: String(e.title || 'Untitled event'),
+        type: String(e.type || 'Meetup'),
+        place: String(e.place || ''),
+        notes: String(e.notes || ''),
+        link: String(e.link || ''),
+        date: String(e.date || ''),
+        when,
+        cancelled: e.status === 'cancelled',
+        past: Boolean(when) && now - when > 12 * 60 * 60 * 1000,
+      };
+    })
+    .sort((a, b) => a.past - b.past || (a.past ? b.when - a.when : (a.when || Infinity) - (b.when || Infinity)));
+}
+
+export function eventFromForm(f) {
+  const event = {
+    title: f.title.trim(), type: f.type, date: f.date, place: f.place.trim(), status: f.status,
+  };
+  if (f.link.trim()) event.link = f.link.trim();
+  if (f.notes.trim()) event.notes = f.notes.trim();
+  return event;
+}
+
+/** Field name → message for everything that needs fixing. */
+export function validateEvent(event) {
+  const errors = {};
+  if (!event.title) errors.title = 'Add a title.';
+  if (!event.date) errors.date = 'Add the date and time.';
+  if (!event.place) errors.place = 'Add the place.';
+  if (event.link && !/^https:\/\/\S+$/i.test(event.link)) errors.link = 'The link must start with https://';
+  return errors;
+}
+
+/** The public website stops listing a ride 12 hours after its start. */
+export const isPastRide = (ride, now = Date.now()) =>
+  ride.status !== 'active' && Boolean(ride.when) && now - ride.when > 12 * 60 * 60 * 1000;
+
 // ── Enquiries ─────────────────────────────────────────────────────────────────
 
 export function enquiryRows(data) {

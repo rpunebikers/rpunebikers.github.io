@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://rpunebikers.github.io/assets/images/logo-text.png" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo-bike.jpg" />
   <link rel="apple-touch-icon" href="assets/images/logo-bike.jpg" />
-  <script>if(localStorage.getItem("pb-theme")==="light")document.documentElement.dataset.theme="light";</script>
+  <script src="assets/js/theme-init.js"></script>
 </head>
 <body>
 
@@ -32,24 +32,18 @@
         <img src="assets/images/logo-bike.jpg" class="nav-logo-bike" alt="" aria-hidden="true">
         <img src="assets/images/logo-text.png" class="nav-logo-text" alt="r/PuneBikers">
       </a>
-      <div class="nav-brand-meta" aria-hidden="true">
-        <span class="nav-brand-meta-row"><span class="nav-brand-dot"></span>Pune's Riding Brotherhood</span>
-        <span class="nav-brand-meta-row"><span class="nav-brand-meta-key">Since</span>Jan 2023 &middot; 314+ riders</span>
-      </div>
-      <button class="cmdk-trigger" aria-label="Open command palette" title="Search (Ctrl/⌘ K)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-search"></use></svg><kbd>⌘K</kbd></button>
+      <button class="cmdk-trigger" aria-label="Search pages and sections" title="Search (Ctrl/⌘ K)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-search"></use></svg></button>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-moon"></use></svg></button>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links" role="list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="rides.html#about">About</a></li>
         <li><a href="rides.html">Rides</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="rides.html#routes">Routes</a></li>
         <li><a href="events.html">Events</a></li>
-        <li><a href="e0-finder.html">Fuel</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="members.html">Members</a></li>
+        <li><a href="rides.html#about">About</a></li>
         <li><a href="contact.html" class="btn btn-primary btn-sm nav-cta">Join Us</a></li>
       </ul>
     </div>
@@ -71,153 +65,14 @@
         <p class="section-label"><span class="section-num">01</span>Upcoming Events</p>
         <h2 class="section-title" id="upcoming-events-title">What's Coming <em>Up</em></h2>
 
-        <div class="events-grid">
-          <div class="event-card fade-up">
-            <div class="event-card-header">
-              <div>
-                <div class="event-card-date-big">12</div>
-                <div class="event-card-month-year">July 2025</div>
-              </div>
-              <span class="event-status open">Open</span>
-            </div>
-            <div class="event-card-body">
-              <h3>Monsoon Ghats Ride</h3>
-              <div class="event-card-details">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-pin"></use></svg> Tamhini Ghats</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-clock"></use></svg> 6:00 AM Departure</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 180 km</span>
-              </div>
-              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                <span class="event-tag">Group Ride</span>
-                <span class="event-tag">Ghats</span>
-                <span class="event-tag">All Levels</span>
-              </div>
-              <a href="contact.html?subject=event" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">Register Now</a>
-            </div>
-          </div>
-
-          <div class="event-card fade-up stagger-1">
-            <div class="event-card-header">
-              <div>
-                <div class="event-card-date-big">03</div>
-                <div class="event-card-month-year">Aug 2025</div>
-              </div>
-              <span class="event-status open">Open</span>
-            </div>
-            <div class="event-card-body">
-              <h3>Monthly Meetup — August</h3>
-              <div class="event-card-details">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-pin"></use></svg> FC Road, Pune</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-clock"></use></svg> 7:00 PM</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ticket"></use></svg> Free Entry</span>
-              </div>
-              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                <span class="event-tag">Meetup</span>
-                <span class="event-tag">Community</span>
-              </div>
-              <a href="contact.html?subject=event" class="btn btn-outline" style="margin-top:1rem;width:100%;justify-content:center;">RSVP</a>
-            </div>
-          </div>
-
-          <div class="event-card fade-up stagger-2">
-            <div class="event-card-header">
-              <div>
-                <div class="event-card-date-big">20</div>
-                <div class="event-card-month-year">Sep 2025</div>
-              </div>
-              <span class="event-status upcoming">Filling Fast</span>
-            </div>
-            <div class="event-card-body">
-              <h3>Rajasthan Desert Run</h3>
-              <div class="event-card-details">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-pin"></use></svg> Jaisalmer Circuit</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-clock"></use></svg> 5:30 AM Day 1</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 3,200 km</span>
-              </div>
-              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                <span class="event-tag">Touring</span>
-                <span class="event-tag">10 Days</span>
-                <span class="event-tag">Intermediate+</span>
-              </div>
-              <a href="contact.html?subject=event" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">Register Now</a>
-            </div>
-          </div>
-
-          <div class="event-card fade-up">
-            <div class="event-card-header">
-              <div>
-                <div class="event-card-date-big">18</div>
-                <div class="event-card-month-year">Oct 2025</div>
-              </div>
-              <span class="event-status planning">Planning</span>
-            </div>
-            <div class="event-card-body">
-              <h3>Hampi Heritage Ride</h3>
-              <div class="event-card-details">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-pin"></use></svg> Hampi, Karnataka</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 900 km</span>
-                <span>⏱ 3 days</span>
-              </div>
-              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                <span class="event-tag">Heritage</span>
-                <span class="event-tag">3 Days</span>
-              </div>
-              <a href="contact.html?subject=event" class="btn btn-outline" style="margin-top:1rem;width:100%;justify-content:center;">Express Interest</a>
-            </div>
-          </div>
-
-          <div class="event-card fade-up stagger-1">
-            <div class="event-card-header">
-              <div>
-                <div class="event-card-date-big">15</div>
-                <div class="event-card-month-year">Nov 2025</div>
-              </div>
-              <span class="event-status planning">Planning</span>
-            </div>
-            <div class="event-card-body">
-              <h3>Goa Winter Ride</h3>
-              <div class="event-card-details">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-pin"></use></svg> Goa</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 680 km</span>
-                <span>⏱ 4 days</span>
-              </div>
-              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                <span class="event-tag">Coastal</span>
-                <span class="event-tag">Annual</span>
-              </div>
-              <a href="contact.html?subject=event" class="btn btn-outline" style="margin-top:1rem;width:100%;justify-content:center;">Express Interest</a>
-            </div>
-          </div>
-
-          <div class="event-card fade-up stagger-2">
-            <div class="event-card-header">
-              <div>
-                <div class="event-card-date-big">06</div>
-                <div class="event-card-month-year">Jun 2026</div>
-              </div>
-              <span class="event-status planning">Planning</span>
-            </div>
-            <div class="event-card-body">
-              <h3>Ladakh Expedition 2026</h3>
-              <div class="event-card-details">
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-pin"></use></svg> Ladakh & Spiti</span>
-                <span><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-ruler"></use></svg> 2,600 km</span>
-                <span>⏱ 15 days</span>
-              </div>
-              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                <span class="event-tag">Himalayan</span>
-                <span class="event-tag">Expert</span>
-                <span class="event-tag">Annual</span>
-              </div>
-              <a href="contact.html?subject=event" class="btn btn-outline" style="margin-top:1rem;width:100%;justify-content:center;">Notify Me</a>
-            </div>
-          </div>
+        <div class="trip-grid" data-trips="agenda" aria-live="polite">
+          <p class="upcoming-loading">Loading events…</p>
         </div>
       </div>
     </section>
 
     <!-- WORKSHOPS -->
-    <section style="background:var(--clr-surface);" aria-labelledby="workshops-title">
+    <section class="band" aria-labelledby="workshops-title">
       <div class="container">
         <p class="section-label"><span class="section-num">02</span>Skill Building</p>
         <h2 class="section-title" id="workshops-title">Workshops & <em>Training</em></h2>
@@ -265,7 +120,6 @@
           <p>10k+ Reddit community. 314 active WhatsApp riders. Born from a Reddit comment in Jan 2023 — riding together ever since.</p>
           <div class="footer-socials" aria-label="Social media links">
             <a href="https://www.instagram.com/r.pune.bikers/" class="social-btn" aria-label="Instagram" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-instagram"></use></svg></a>
-            <a href="#" class="social-btn" aria-label="WhatsApp" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-whatsapp"></use></svg></a>
           </div>
         </div>
         <nav class="footer-col" aria-label="Quick links">
@@ -285,13 +139,11 @@
         <div class="footer-col">
           <h4>Contact</h4>
           <a href="mailto:hello@punebikers.in">hello@punebikers.in</a>
-          <a href="#">WhatsApp Group</a>
           <a href="https://www.instagram.com/r.pune.bikers/" rel="noopener">Instagram @r.pune.bikers</a>
-          <a href="#">YouTube Channel</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 PuneBikers. All rights reserved.</p>
+        <p>© 2026 PuneBikers. All rights reserved.</p>
         <nav class="footer-legal" aria-label="Legal">
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Service</a>
@@ -304,10 +156,11 @@
   <script src="assets/js/app.js"></script>
   <script src="assets/js/firebase-config.js"></script>
   <script src="assets/js/user-auth.js"></script>
+  <script type="module" src="assets/js/rides-ui.js"></script>
 
   <!-- MOBILE STICKY JOIN CTA -->
-  <div class="mobile-join-cta" aria-hidden="true">
-    <a href="contact.html" class="btn btn-primary">Join the Ride &rarr;</a>
+  <div class="mobile-join-cta">
+    <a href="contact.html" class="btn btn-primary">Join the Ride</a>
   </div>
 
 </body>

@@ -1,10 +1,9 @@
 /**
  * PuneBikers — Firebase config
  * Fill in your project values from Firebase Console → Project Settings → Your apps
- * Used by:  rides.html    (read upcoming rides)
- *           contact.html  (save registrations)
+ * Used by:  rides-data.js (public reads of rides and events, registrations)
  *           user-auth.js  (rider Google sign-in on public pages)
- *           admin.html    (organiser Google sign-in, ride + registration management)
+ *           admin.html    (organiser Google sign-in, rides, registrations and events)
  * These values are public identifiers, not secrets: access is enforced by the
  * database rules (rpbmodapp/database.rules.json).
  */

@@ -4,14 +4,14 @@ Premium motorcycle touring community website for PuneBikers, Pune's riding broth
 
 ## Pages
 
-- `index.html` — Homepage with hero, featured rides, events, gallery preview
-- `about.html` — Story, mission, timeline, riding philosophy, safety culture
-- `rides.html` — Ride archive with filter by type (upcoming + past)
+- `index.html` — Homepage: hero, featured rides, next events and rides (live)
+- `rides.html` — Hub with three tabs: Our Story, Routes, Rides (live upcoming rides + filterable archive). `about.html` and `routes.html` only redirect here
+- `ride.html?id=…` — One ride: details, live availability, route map, rider list, add to calendar, share on WhatsApp
+- `events.html` — Meetups and workshops added in the dashboard, plus upcoming rides
 - `gallery.html` — Photo gallery with category filter and lightbox
-- `routes.html` — Curated route library: Ghats, Coastal, Himalayan, Weekend
-- `events.html` — Event listings, registration cards, workshops
-- `members.html` — Core team, rider testimonials, member roster
-- `contact.html` — Social channels, contact form, membership steps
+- `members.html` — Core team
+- `contact.html` — Contact details and the two-step form (ride registration with `?rideId=…`, otherwise an enquiry)
+- `admin.html` — Organiser dashboard, independent of the public pages
 - `privacy.html` — Privacy Policy (covers this website and the Android app)
 - `terms.html` — Terms of Service (covers this website and the Android app)
 
@@ -23,16 +23,28 @@ Premium motorcycle touring community website for PuneBikers, Pune's riding broth
 
 ## Design
 
-Dark theme · Glassmorphism UI · WCAG 2.2 AA accessible · Mobile-first · Reduced-motion support
+Dark and light themes (saved choice, then device setting, then dark) · Glassmorphism UI · WCAG 2.2 AA accessible · Mobile-first · Reduced-motion support
+
+## Public site code
+
+- `assets/js/rides-core.js` — pure rules: dates (IST), ride state, availability, calendar files, form checks. Tested by `node --test tests/*.test.mjs`
+- `assets/js/rides-data.js` — all public Firebase reads and writes
+- `assets/js/rides-ui.js` — ride and event cards; fills any `[data-trips="rides|agenda"]` element
+- `assets/js/ride-page.js`, `past-rides.js`, `contact-form.js`, `gallery.js`, `not-found.js` — one per page feature
+- `assets/js/app.js` — shared navigation, theme, tabs, search. `theme-init.js` sets the theme before first paint
+
+Past rides, routes, members and gallery items are still written in the HTML.
 
 ## Firebase
 
 The site shares the `rpbmodapp-478617` Realtime Database with the [rpbmodapp](https://github.com/pranavpankhawala/rpbmodapp) Android app:
 
-- `rides.html` reads `scheduledRides/` (public read)
-- `contact.html?rideId=…` sends one atomic PATCH: `scheduledRides/{rideId}/registrations/{name}` gets only `name`, `bike`, `registeredAt` (public — `rides.html` lists it), and email / phone / Instagram / notes go to `rideContacts/{rideId}/{name}` (create-only, admins read). The rules reject any other field in the public entry.
+- Home, Rides, Events and `ride.html` read `scheduledRides/` (public read)
+- Home and Events read `communityEvents/`, which organisers edit in the dashboard's Events tab. **It needs a rule in `rpbmodapp/database.rules.json`** (public read, organiser write). Without the rule the site shows rides only and the dashboard says what is missing
+- The rider limit is checked in the browser just before saving. Rules cannot count children, so two people saving at the same moment can still go one over
+- `contact.html?rideId=…` sends one atomic PATCH: `scheduledRides/{rideId}/registrations/{name}` gets only `name`, `bike`, `registeredAt` (public — `rides.html` lists it), and email / phone / Instagram / notes (including gear and riding experience) go to `rideContacts/{rideId}/{name}` (create-only, admins read). The rules reject any other field in the public entry.
 - `contact.html` enquiries append to `registrations/` (create-only; admins read)
-- `admin.html` — the **organiser dashboard** (stat tiles; ride cards with fill bars, edit / share / cancel / delete; riders drawer with call, WhatsApp, waitlist promotion and CSV export; all-riders table; website enquiries with a handled toggle; organiser list). It is self-contained: `assets/admin/admin.css`, `admin-ui.js` (rendering), `admin-logic.js` (pure rules — `node --test tests/*.test.mjs`) and `admin-data.js` (all Firebase access); it does not load the public site's `style.css` or `app.js`. Organisers **Sign in with Google**. Access is the same `admins/` email list the app uses: a listed, verified Google account claims `adminUids/{uid}` on first sign-in (the rules allow nothing else), and any other account is signed out
+- `admin.html` — the **organiser dashboard** (stat tiles; ride cards with fill bars, edit / share / cancel / delete; riders drawer with call, WhatsApp, waitlist promotion and CSV export; all-riders table; website enquiries with a handled toggle; community events; organiser list). It is self-contained: `assets/admin/admin.css`, `admin-ui.js` (rendering), `admin-logic.js` (pure rules — `node --test tests/*.test.mjs`) and `admin-data.js` (all Firebase access); it does not load the public site's `style.css` or `app.js`. Organisers **Sign in with Google**. Access is the same `admins/` email list the app uses: a listed, verified Google account claims `adminUids/{uid}` on first sign-in (the rules allow nothing else), and any other account is signed out
 - `assets/js/user-auth.js` — optional rider **Sign in with Google** on public pages (navbar button). Signed-in ride registrations prefill name/email, send the ID token, and store the rider's `uid` on their `rideContacts` record so it is linked to their account. Independent of `admin.html`.
 
 Google sign-in needs, in Firebase Console → Authentication: the Google provider enabled, and `rpunebikers.github.io` under **Settings → Authorized domains**. Register a **Web app** (Project settings) and put its `apiKey` / `appId` in `assets/js/firebase-config.js` if the current Android key is restricted to Android apps.
