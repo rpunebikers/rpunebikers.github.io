@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   parseRideDate, formatRideDate, toDatetimeLocal, summarizeRide, sortRides, computeStats,
   registrationRows, filterRows, promotionUpdates, rideFromForm, validateRide, enquiryRows,
-  phoneLinks, decodeEmailKey, registerUrl, toCsv,
+  phoneLinks, decodeEmailKey, registerUrl, toCsv, eventRows, eventFromForm, validateEvent, isPastRide,
 } from '../assets/admin/admin-logic.js';
 
 const NOW = new Date(2026, 10, 2, 10, 0); // Mon 2 Nov 2026, 10:00
@@ -111,4 +111,23 @@ test('CSV quotes and defuses formulas', () => {
   const csv = toCsv([{ a: '=HYPERLINK("x")', b: 'Pune, MH' }, { a: '+91 98765', b: 'ok' }],
     [{ label: 'A', value: r => r.a }, { label: 'B', value: r => r.b }]);
   assert.equal(csv, 'A,B\r\n"\'=HYPERLINK(""x"")","Pune, MH"\r\n\'+91 98765,ok');
+});
+
+test('events: upcoming first, then most recent past; form is checked', () => {
+  const rows = eventRows({
+    old: { title: 'Old', date: '2026-10-01T19:00' }, late: { title: 'Late', date: '2026-12-01T19:00' },
+    next: { title: 'Next', date: '2026-11-05T19:00' }, recent: { title: 'Recent', date: '2026-10-20T19:00' },
+  }, NOW.getTime());
+  assert.deepEqual(rows.map(r => r.id), ['next', 'late', 'recent', 'old']);
+  const event = eventFromForm({ title: ' Meet ', type: 'Meetup', date: '2026-11-05T19:00', place: 'FC Road', link: '', notes: ' ', status: 'scheduled' });
+  assert.deepEqual(event, { title: 'Meet', type: 'Meetup', date: '2026-11-05T19:00', place: 'FC Road', status: 'scheduled' });
+  assert.deepEqual(validateEvent(event), {});
+  assert.deepEqual(Object.keys(validateEvent({ title: '', date: '', place: '', link: 'http://x' })), ['title', 'date', 'place', 'link']);
+});
+
+test('flags open rides whose date has passed, but not live ones', () => {
+  const r = (rideDate, status) => isPastRide(summarizeRide('x', { rideDate, status }, null, NOW), NOW.getTime());
+  assert.equal(r('Sat 31 Oct, 6:00 AM', 'scheduled'), true);
+  assert.equal(r('Sat 31 Oct, 6:00 AM', 'active'), false);
+  assert.equal(r('Sun 8 Nov, 5:30 AM', 'scheduled'), false);
 });

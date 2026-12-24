@@ -66,6 +66,7 @@ function watch(path, onData, onError) {
 export const watchRides = (onData, onError) => watch('scheduledRides', onData, onError);
 export const watchContacts = (onData, onError) => watch('rideContacts', onData, onError);
 export const watchEnquiries = (onData, onError) => watch('registrations', onData, onError);
+export const watchEvents = (onData, onError) => watch('communityEvents', onData, onError);
 export const watchOrganisers = (onData, onError) => watch('admins', onData, onError);
 
 // ── Writes ────────────────────────────────────────────────────────────────────
@@ -90,6 +91,14 @@ export const deleteRide = rideId => db.ref().update({
   [`scheduledRides/${rideId}`]: null,
   [`rideContacts/${rideId}`]: null,
 });
+
+/** Meetups and workshops shown on the public Events page. */
+export function saveEvent(id, event) {
+  const ref = id ? db.ref('communityEvents/' + id) : db.ref('communityEvents').push();
+  return ref.set(event);
+}
+
+export const deleteEvent = id => db.ref('communityEvents/' + id).remove();
 
 export const applyUpdates = updates => db.ref().update(updates);
 

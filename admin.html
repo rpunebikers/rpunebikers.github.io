@@ -29,7 +29,7 @@
         <div class="account" id="account" hidden>
           <span class="avatar" id="account-initial" aria-hidden="true"></span>
           <span class="account-email" id="account-email"></span>
-          <button type="button" class="btn btn-ghost btn-sm" id="signout-btn">
+          <button type="button" class="btn btn-ghost btn-sm" id="signout-btn" aria-label="Sign out">
             <svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-logout"></use></svg>
             <span>Sign out</span>
           </button>
@@ -89,6 +89,9 @@
         <button type="button" role="tab" class="tab" id="tab-riders" aria-controls="panel-riders" aria-selected="false" tabindex="-1">
           <svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-users"></use></svg><span>Riders</span>
         </button>
+        <button type="button" role="tab" class="tab" id="tab-events" aria-controls="panel-events" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-calendar"></use></svg><span>Events</span>
+        </button>
         <button type="button" role="tab" class="tab" id="tab-enquiries" aria-controls="panel-enquiries" aria-selected="false" tabindex="-1">
           <svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-mail"></use></svg><span>Enquiries</span>
           <span class="badge" id="enquiry-badge" hidden></span>
@@ -139,6 +142,15 @@
             <tbody id="rider-rows"></tbody>
           </table>
         </div>
+      </section>
+
+      <!-- Events -->
+      <section class="panel" role="tabpanel" id="panel-events" aria-labelledby="tab-events" tabindex="0" hidden>
+        <div class="toolbar">
+          <p class="muted">Meetups and workshops for the website's Events page. Rides are listed there automatically.</p>
+          <button type="button" class="btn btn-primary" id="new-event-btn"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-plus"></use></svg><span>New event</span></button>
+        </div>
+        <div class="ride-grid" id="event-list"></div>
       </section>
 
       <!-- Enquiries -->
@@ -228,6 +240,54 @@
       <footer class="modal-foot">
         <button type="button" class="btn btn-ghost" data-close>Cancel</button>
         <button type="submit" class="btn btn-primary" id="ride-save-btn">Create ride</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- New / edit event -->
+  <dialog class="modal" id="event-dialog" aria-labelledby="event-dialog-title">
+    <form id="event-form" method="dialog" novalidate>
+      <header class="modal-head">
+        <h2 id="event-dialog-title">New event</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tabler-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body form-grid">
+        <label class="field span-2">Title <span aria-hidden="true">*</span>
+          <input name="title" required maxlength="80" placeholder="Monthly meetup" />
+        </label>
+        <label class="field">Date &amp; time (Pune) <span aria-hidden="true">*</span>
+          <input name="date" type="datetime-local" required />
+        </label>
+        <label class="field">Type
+          <select name="type">
+            <option>Meetup</option>
+            <option>Workshop</option>
+            <option>Training</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="field span-2">Place <span aria-hidden="true">*</span>
+          <input name="place" required maxlength="120" placeholder="FC Road, Pune" />
+        </label>
+        <label class="field span-2">Link
+          <input name="link" type="url" maxlength="300" placeholder="https://" />
+        </label>
+        <label class="field span-2">Notes
+          <textarea name="notes" rows="3" maxlength="500"></textarea>
+        </label>
+        <label class="field">Status
+          <select name="status">
+            <option value="scheduled">Scheduled</option>
+            <option value="cancelled">Cancelled (hidden)</option>
+          </select>
+        </label>
+        <p class="error-line span-2" id="event-form-error" role="alert"></p>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="event-save-btn">Add event</button>
       </footer>
     </form>
   </dialog>

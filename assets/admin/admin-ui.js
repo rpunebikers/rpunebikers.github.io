@@ -15,6 +15,9 @@ const state = {
   contacts: {},
   enquiries: {},
   organisers: {},
+  events: {},
+  eventsBlocked: false,   // the database rules don't allow communityEvents yet
+  editingEventId: null,
   ridesLoaded: false,
   rideFilter: 'open',
   enquiryFilter: 'open',
@@ -205,6 +208,7 @@ function showLogin() {
   $('signin-btn').disabled = false;
   if ($('riders-dialog').open) $('riders-dialog').close();
   if ($('ride-dialog').open) $('ride-dialog').close();
+  if ($('event-dialog').open) $('event-dialog').close();
 }
 
 function showDashboard(user) {
@@ -238,12 +242,16 @@ function startWatching() {
   listen(data.watchContacts, 'contacts', 'rider contact details');
   listen(data.watchEnquiries, 'enquiries', 'enquiries');
   listen(data.watchOrganisers, 'organisers', 'organisers');
+  state.eventsBlocked = false;
+  state.unsubscribers.push(data.watchEvents(
+    value => { state.events = value; scheduleRender(); },
+    err => { console.warn('Events are unavailable:', err); state.eventsBlocked = true; scheduleRender(); }));
 }
 
 function stopWatching() {
   state.unsubscribers.forEach(off => off());
   state.unsubscribers = [];
-  Object.assign(state, { rides: {}, contacts: {}, enquiries: {}, organisers: {}, ridesLoaded: false });
+  Object.assign(state, { rides: {}, contacts: {}, enquiries: {}, organisers: {}, events: {}, ridesLoaded: false });
 }
 
 function summaries() {
@@ -256,6 +264,7 @@ function renderAll() {
   renderStats(rides);
   renderRides(rides);
   renderRiderTab(rides);
+  renderEvents();
   renderEnquiries();
   renderOrganisers();
   if (state.openRideId) renderRidersDrawer(rides.find(r => r.id === state.openRideId));
@@ -305,6 +314,7 @@ function rideCard(r) {
         el('h3', { id: titleId, text: r.name }),
         el('p', { class: 'ride-when', text: r.dateText || 'Date not set' })),
       el('span', { class: `chip chip-${STATUS_LABEL[r.status] ? r.status : 'scheduled'}`, text: STATUS_LABEL[r.status] || r.status })),
+    r.open && L.isPastRide(r) ? el('p', { class: 'muted small', text: 'The date has passed, so the website no longer lists it. Edit it and set the status to Completed.' }) : null,
     (r.meetingPoint || r.destination) ? el('p', { class: 'ride-route' }, icon('pin'),
       [r.meetingPoint, r.destination && r.destination !== r.meetingPoint ? r.destination : null].filter(Boolean).join(' → ') +
       (r.distance ? ` · ${r.distance} km` : '')) : null,
@@ -571,6 +581,91 @@ function initRiderTab() {
   });
 }
 
+// ── Events ────────────────────────────────────────────────────────────────────
+
+function renderEvents() {
+  $('new-event-btn').disabled = state.eventsBlocked;
+  if (state.eventsBlocked) {
+    renderInto($('event-list'), [el('div', { class: 'empty' },
+      el('strong', { text: 'Events need one database rule first' }),
+      'Add the communityEvents rule in the app\'s database.rules.json and deploy it. Then reload this page.')]);
+    return;
+  }
+  const rows = L.eventRows(state.events);
+  renderInto($('event-list'), rows.length ? rows.map(eventCard) : [el('div', { class: 'empty' },
+    el('strong', { text: 'No events yet' }), 'Meetups and workshops you add here appear on the website\'s Events page.')]);
+}
+
+function eventCard(ev) {
+  const titleId = 'event-title-' + ev.id;
+  return el('article', { class: 'ride-card glass', 'aria-labelledby': titleId },
+    el('div', { class: 'ride-head' },
+      el('div', { class: 'ride-title' },
+        el('h3', { id: titleId, text: ev.title }),
+        el('p', { class: 'ride-when', text: [ev.type, ev.when ? L.formatRideDate(ev.when) : 'Date not set'].join(' · ') })),
+      ev.cancelled ? el('span', { class: 'chip chip-cancelled', text: 'Cancelled' })
+        : el('span', { class: 'chip ' + (ev.past ? 'chip-completed' : 'chip-scheduled'), text: ev.past ? 'Past' : 'On website' })),
+    ev.place ? el('p', { class: 'ride-route' }, icon('pin'), ev.place) : null,
+    ev.notes ? el('p', { class: 'enquiry-notes', text: ev.notes }) : null,
+    el('div', { class: 'ride-actions' },
+      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'aria-label': `Edit ${ev.title}`, 'data-fk': ev.id + ':event-edit', onclick: () => openEventForm(ev) }, icon('pencil'), 'Edit'),
+      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'aria-label': `Delete ${ev.title}`, 'data-fk': ev.id + ':event-delete', onclick: () => deleteEvent(ev) }, icon('trash'), 'Delete')));
+}
+
+async function deleteEvent(ev) {
+  const ok = await confirmAction({
+    title: `Delete ${ev.title}?`,
+    text: 'This permanently removes the event from the website.',
+    ok: 'Delete',
+  });
+  if (ok) data.deleteEvent(ev.id).then(() => toast(`${ev.title} deleted.`)).catch(failed('Deleting the event'));
+}
+
+function openEventForm(ev = null) {
+  const form = $('event-form');
+  form.reset();
+  form.querySelectorAll('[aria-invalid]').forEach(i => i.removeAttribute('aria-invalid'));
+  $('event-form-error').textContent = '';
+  state.editingEventId = ev ? ev.id : null;
+  $('event-dialog-title').textContent = ev ? 'Edit event' : 'New event';
+  $('event-save-btn').textContent = ev ? 'Save changes' : 'Add event';
+  if (ev) {
+    const f = form.elements;
+    for (const name of ['title', 'place', 'notes', 'link']) f[name].value = ev[name];
+    f.type.value = L.EVENT_TYPES.includes(ev.type) ? ev.type : 'Other';
+    f.status.value = ev.cancelled ? 'cancelled' : 'scheduled';
+    if (ev.when) f.date.value = L.toDatetimeLocal(ev.when);
+  }
+  $('event-dialog').showModal();
+}
+
+function initEventForm() {
+  $('new-event-btn').addEventListener('click', () => openEventForm());
+  $('event-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target.elements;
+    const names = ['title', 'type', 'date', 'place', 'link', 'notes', 'status'];
+    const event = L.eventFromForm(Object.fromEntries(names.map(n => [n, f[n].value])));
+    const errors = L.validateEvent(event);
+    names.forEach(n => (errors[n] ? f[n].setAttribute('aria-invalid', 'true') : f[n].removeAttribute('aria-invalid')));
+    const first = names.find(n => errors[n]);
+    $('event-form-error').textContent = Object.values(errors).join(' ');
+    if (first) { f[first].focus(); return; }
+    const btn = $('event-save-btn');
+    btn.disabled = true;
+    try {
+      await data.saveEvent(state.editingEventId, event);
+      $('event-dialog').close();
+      toast(`${event.title} saved.`);
+    } catch (err) {
+      console.error('Saving the event failed:', err);
+      $('event-form-error').textContent = 'Saving failed — please try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
 // ── Enquiries ─────────────────────────────────────────────────────────────────
 
 function renderEnquiries() {
@@ -642,6 +737,7 @@ function initFilters() {
 initTheme();
 initTabs();
 initRideForm();
+initEventForm();
 initRidersDrawer();
 initRiderTab();
 initFilters();
